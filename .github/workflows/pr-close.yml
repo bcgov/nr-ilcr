@@ -22,18 +22,21 @@ jobs:
       zone: ${{ steps.zone.outputs.zone }}
     steps:
       - id: zone
-        run: echo "zone=$(( ${{ github.event.number }} % 50 ))" >> $GITHUB_OUTPUT
+        run: echo "zone=$(( ${{ github.event.number }} % 50 ))" >> "$GITHUB_OUTPUT"
 
   promotion:
     name: Image Promotion
-    uses: bcgov/quickstart-openshift-helpers/.github/workflows/.pr-close.yml@a11ad3d1b9288fb40757c4314a62eb86ff227931 # v1.2.1
+    uses: bcgov/actions-openshift/.github/workflows/.pr-close.yml@3005fc32a76ba3751ea3ab29e3fb731cafbeb40e # v1.0.0
     permissions:
       packages: write
     with:
       # database is promoted too so its `latest` tag stays current for
       # tag_fallback in pr-open builds. Its OpenShift objects live in the
       # tools namespace under app=<repo>-tools, so PR cleanup never touches them.
-      packages: backend frontend database
+      packages: |
+        backend
+        frontend
+        database
 
   # A `uses:` job cannot attach an environment, and the OpenShift values live only in the dev
   # environment, so cleanup runs here rather than in the helper.
