@@ -360,7 +360,7 @@ jobs:
         run: |
           LICENSE_PLATE="${NS_TOOLS%-tools}"
           echo "::add-mask::$LICENSE_PLATE"
-          echo "LICENSE_PLATE=$LICENSE_PLATE" >> $GITHUB_ENV
+          echo "LICENSE_PLATE=$LICENSE_PLATE" >> "$GITHUB_ENV"
       - uses: bcgov/action-deployer-openshift@e2d60eb9cacceb89c3b97d8dcf0a2c460eea5eab # v4.2.3
         id: deploy
         env:

@@ -21,7 +21,7 @@ jobs:
       zone: ${{ steps.zone.outputs.zone }}
     steps:
       - id: zone
-        run: echo "zone=$(( ${{ github.event.number }} % 50 ))" >> $GITHUB_OUTPUT
+        run: echo "zone=$(( ${{ github.event.number }} % 50 ))" >> "$GITHUB_OUTPUT"
 
   # https://github.com/bcgov/action-builder-ghcr
   builds:
